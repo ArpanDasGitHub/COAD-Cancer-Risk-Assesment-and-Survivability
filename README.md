@@ -207,80 +207,12 @@ Raw GDC clinical.csv
 └── README.md
 ```
 
-## Getting Started
-
-### Prerequisites
-- Python 3.11 (other recent versions will likely work)
-- Jupyter Notebook or JupyterLab
-
-### Installation
-
-```bash
-# 1. Clone the repository
-git clone https://github.com/<your-username>/<your-repo-name>.git
-cd <your-repo-name>
-
-# 2. (Optional) create a virtual environment
-python -m venv venv
-source venv/bin/activate        # Windows: venv\Scripts\activate
-
-# 3. Install dependencies
-pip install -r requirements.txt
-```
-
-Suggested `requirements.txt`:
-
-```
-numpy
-pandas
-matplotlib
-seaborn
-scikit-learn
-scikit-survival
-lifelines
-shap
-jupyter
-ipywidgets
-```
-
-> `scikit-survival` depends on specific scikit-learn versions. If installation fails, install it first and let it pull a compatible scikit-learn.
-
-### Running
-1. Download the clinical file from the GDC portal and save it as `clinical.csv` in the project root.
-2. Launch Jupyter and open the notebook:
-   ```bash
-   jupyter notebook refined.ipynb
-   ```
-3. Run all cells top to bottom. Figures are saved to `figures/`.
-
-> The SHAP step is slow (roughly 4 minutes in the original run).
-
-## Reproducibility
-- `random_state=42` is used for the train/test split, the Random Survival Forest, permutation importance, the bootstrap and SHAP sampling.
-- The split is stratified on `event`, so train and test have similar death rates (about 22%).
-- Preprocessing steps that learn from data (imputation, redundancy and variance screens) are fit on the training set only to avoid leakage.
-
-## Limitations
-- **Small sample:** 444 patients and only about 102 events, with 20 events in the test set, giving a wide confidence interval.
-- **Single split:** results come from one held-out split and have not been validated on an external cohort.
-- **Cox assumptions:** the proportional-hazards assumption should be checked before relying on the hazard ratios.
-- **Missing data:** many treatment fields are sparse, and median imputation is a simplification.
-- **Not for clinical use:** this is an academic project and must not be used to guide medical decisions.
-
 ## Future Work
 - Repeated or nested cross-validation for more stable performance estimates.
-- Add genomic or imaging features, and external validation on other cohorts.
-- Compare with gradient-boosted survival models and deep survival models (e.g. DeepSurv).
 - Formal proportional-hazards diagnostics and time-varying covariates.
-- Deploy as a small interactive risk-prediction demo.
 
 ## Acknowledgements
 - [NCI Genomic Data Commons](https://portal.gdc.cancer.gov/) and [The Cancer Genome Atlas](https://www.cancer.gov/tcga) for the data.
 - The authors of [lifelines](https://lifelines.readthedocs.io/), [scikit-survival](https://scikit-survival.readthedocs.io/) and [SHAP](https://shap.readthedocs.io/).
-- Project guide and department (add names here).
 
-## Author
-**Your Name**, your department, your college. Add your contact or LinkedIn link here.
 
-## License
-Add a license of your choice, for example MIT, or state "For academic use only".
